@@ -68,11 +68,24 @@ export default function App() {
   }
 
   return (
-    <div style={{ display: 'flex', height: '100vh', overflow: 'hidden' }}>
-      <Sidebar currentPage={page} onNavigate={navigate} hasResults={!!results} />
-      <main style={{ flex: 1, overflow: 'hidden' }}>
-        {renderPage()}
-      </main>
+    <div style={{ display: 'flex', flexDirection: 'column', height: '100vh', overflow: 'hidden' }}>
+      <div style={{ display: 'flex', flex: 1, overflow: 'hidden' }}>
+        <Sidebar currentPage={page} onNavigate={navigate} hasResults={!!results} />
+        <main style={{ flex: 1, overflow: 'hidden' }}>
+          {renderPage()}
+        </main>
+      </div>
+      <footer style={{
+        flexShrink: 0, padding: '0.4rem 1.5rem', background: '#0f172a',
+        borderTop: '1px solid #1e293b', display: 'flex', alignItems: 'center',
+        justifyContent: 'center', gap: 6, fontSize: '0.7rem', color: '#475569',
+      }}>
+        Built by&nbsp;<a href="https://github.com/Karan1914" target="_blank" rel="noopener noreferrer"
+          style={{ color: '#6366f1', textDecoration: 'none', fontWeight: 600 }}>Karan Chandra</a>
+        &nbsp;&mdash;&nbsp;
+        <a href="https://github.com/Karan1914/AB_Testing_Platform" target="_blank" rel="noopener noreferrer"
+          style={{ color: '#6366f1', textDecoration: 'none' }}>GitHub</a>
+      </footer>
     </div>
   )
 }
